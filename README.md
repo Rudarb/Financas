@@ -142,7 +142,7 @@ npm install
 npm run dev              # site em http://localhost:5173
 ```
 
-## 🚀 Deploy (publicação gratuita)
+##  Deploy (publicação gratuita)
 
 Faça nesta ordem: **Supabase → Render → Vercel → voltar ao Render**.
 
@@ -179,15 +179,6 @@ No Render, troque `CORS_ORIGIN` pela URL da Vercel (ex.: `https://financas-mais.
 
 > **Plano gratuito do Render:** o servidor "dorme" depois de 15 minutos sem uso, e a primeira requisição pode levar cerca de 50 segundos. **Antes da apresentação, abra `/api/health` uns minutos antes** para acordá-lo.
 
-##  Roteiro sugerido para a apresentação (10 min)
-
-1. **Cadastro e login** (autenticação): criar conta, mostrar o token no DevTools (Application → Local Storage) e o cabeçalho `Authorization` na aba Network.
-2. **Transações** (CRUD completo): criar, filtrar, editar e excluir.
-3. **Comunicação front ↔ back:** abrir a aba Network e mostrar as requisições `GET/POST/PUT/DELETE` para a API do Render.
-4. **Orçamentos e metas:** mostrar a barra mudando de cor ao passar do limite.
-5. **Cotações** (API externa): mostrar `/api/rates` e o conversor.
-6. **Banco:** abrir o Table Editor do Supabase e mostrar os registros criados.
-7. **Deploy:** tudo isso rodando nas URLs públicas da Vercel e do Render.
 
 ## 👥 Integrantes
 
