@@ -1,0 +1,2 @@
+# URL da API (backend no Render). Localmente: http://localhost:3333/api
+VITE_API_URL=http://localhost:3333/api

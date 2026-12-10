@@ -1,0 +1,19 @@
+# Banco PostgreSQL local (alternativa ao Supabase para desenvolvimento)
+# Uso: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: financas-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: financas
+      POSTGRES_PASSWORD: financas
+      POSTGRES_DB: financas
+    ports:
+      - "5433:5432"
+    volumes:
+      - financas_data:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  financas_data:
