@@ -1,8 +1,8 @@
-# 💰 Finanças+ | Gestão Financeira Pessoal
+# Finanças+ | Gestão Financeira Pessoal
 
 Projeto Final da disciplina **Programação Full Stack**.
 
-## 📌 Descrição
+##  Descrição
 
 O **Finanças+** é uma aplicação web para **gestão financeira pessoal**. Cada usuário cria sua conta, faz login e passa a ter acesso somente aos próprios dados financeiros.
 
@@ -20,7 +20,7 @@ O **Finanças+** é uma aplicação web para **gestão financeira pessoal**. Cad
 | **Metas** (CRUD) | Objetivos de economia com valor alvo, prazo, progresso e quanto guardar por mês |
 | **Cotações** (API externa) | Dólar, Euro, Libra e Bitcoin em tempo real, com conversor para Real |
 
-## 🛠️ Tecnologias utilizadas
+##  Tecnologias utilizadas
 
 **Frontend**
 - [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
@@ -106,7 +106,7 @@ Todas as rotas, exceto `/api/auth/register`, `/api/auth/login`, `/api/rates` e `
 | GET | `/api/rates` | Cotações (AwesomeAPI) |
 | GET | `/api/rates/convert?from=USD&amount=100` | Converte para BRL |
 
-## ▶️ Instruções para execução (local)
+## ▶ Instruções para execução (local)
 
 **Pré-requisitos:** Node.js 18+ e um banco PostgreSQL (Supabase **ou** Docker).
 
@@ -177,9 +177,9 @@ Crie o projeto e copie a connection string do **Session pooler**, como no passo 
 ### 4. Liberar o CORS
 No Render, troque `CORS_ORIGIN` pela URL da Vercel (ex.: `https://financas-mais.vercel.app`, sem barra no final). O serviço reinicia sozinho.
 
-> ⚠️ **Plano gratuito do Render:** o servidor "dorme" depois de 15 minutos sem uso, e a primeira requisição pode levar cerca de 50 segundos. **Antes da apresentação, abra `/api/health` uns minutos antes** para acordá-lo.
+> **Plano gratuito do Render:** o servidor "dorme" depois de 15 minutos sem uso, e a primeira requisição pode levar cerca de 50 segundos. **Antes da apresentação, abra `/api/health` uns minutos antes** para acordá-lo.
 
-## 🎤 Roteiro sugerido para a apresentação (10 min)
+##  Roteiro sugerido para a apresentação (10 min)
 
 1. **Cadastro e login** (autenticação): criar conta, mostrar o token no DevTools (Application → Local Storage) e o cabeçalho `Authorization` na aba Network.
 2. **Transações** (CRUD completo): criar, filtrar, editar e excluir.
@@ -191,5 +191,5 @@ No Render, troque `CORS_ORIGIN` pela URL da Vercel (ex.: `https://financas-mais.
 
 ## 👥 Integrantes
 
-- Nome do integrante 1
-- Nome do integrante 2
+- Herian
+- Rudá
