@@ -23,8 +23,7 @@ O **Finanças+** é uma aplicação web para **gestão financeira pessoal**. Cad
 ##  Tecnologias utilizadas
 
 **Frontend**
-- [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
-- [React Router](https://reactrouter.com/) (rotas e rotas protegidas)
+- [React 18](https://react.dev/)
 - [Axios](https://axios-http.com/) (requisições assíncronas ao backend)
 - [Recharts](https://recharts.org/) (gráficos)
 - CSS puro com tema escuro (preto/cinza) e amarelo, responsivo
@@ -47,7 +46,7 @@ O **Finanças+** é uma aplicação web para **gestão financeira pessoal**. Cad
 - Backend: [Render](https://render.com/)
 - Banco: [Supabase](https://supabase.com/)
 
-## 🏗️ Arquitetura
+##  Arquitetura
 
 ```
 ┌──────────────────┐   HTTPS + JSON (axios)   ┌──────────────────┐     SQL      ┌──────────────┐
@@ -106,23 +105,17 @@ Todas as rotas, exceto `/api/auth/register`, `/api/auth/login`, `/api/rates` e `
 | GET | `/api/rates` | Cotações (AwesomeAPI) |
 | GET | `/api/rates/convert?from=USD&amount=100` | Converte para BRL |
 
-## ▶ Instruções para execução (local)
+##  Instruções para execução (local)
 
 **Pré-requisitos:** Node.js 18+ e um banco PostgreSQL (Supabase **ou** Docker).
 
 ### 1. Banco de dados
 
-**Opção A: Docker**
+**Docker**
 ```bash
 docker compose up -d
 ```
 Isso cria um PostgreSQL em `localhost:5433` (usuário/senha/banco: `financas`).
-
-**Opção B: Supabase**
-1. Crie um projeto em [supabase.com](https://supabase.com).
-2. Clique em **Connect** (topo da página) e copie a *connection string* do **Session pooler**. Ela começa com `postgresql://postgres.xxxx:...@aws-0-...pooler.supabase.com:5432/postgres`. Substitua `[YOUR-PASSWORD]` pela senha do banco.
-
-> As tabelas são criadas **automaticamente** quando o backend inicia. Se preferir, cole o conteúdo de `backend/db/schema.sql` no **SQL Editor** do Supabase.
 
 ### 2. Backend
 ```bash
@@ -141,41 +134,6 @@ cp .env.example .env     # VITE_API_URL=http://localhost:3333/api
 npm install
 npm run dev              # site em http://localhost:5173
 ```
-
-##  Deploy (publicação gratuita)
-
-Faça nesta ordem: **Supabase → Render → Vercel → voltar ao Render**.
-
-### 1. Supabase (banco)
-Crie o projeto e copie a connection string do **Session pooler**, como no passo acima.
-
-### 2. Render (backend)
-1. Suba o projeto para o GitHub.
-2. No Render: **New + → Web Service** → conecte o repositório.
-3. Configure:
-   - **Root Directory:** `backend`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Instance Type:** Free
-4. Em **Environment**, adicione:
-   | Variável | Valor |
-   |---|---|
-   | `DATABASE_URL` | connection string do Supabase |
-   | `DATABASE_SSL` | `true` |
-   | `JWT_SECRET` | um texto longo e aleatório |
-   | `CORS_ORIGIN` | `*` por enquanto (será trocado no passo 4) |
-5. Após o deploy, teste `https://SEU-APP.onrender.com/api/health`.
-
-> Alternativa: **New + → Blueprint** usa o arquivo `render.yaml` e já preenche essas configurações.
-
-### 3. Vercel (frontend)
-1. Na Vercel: **Add New → Project** → importe o repositório.
-2. **Root Directory:** `frontend` (o Framework Preset "Vite" é detectado sozinho).
-3. Em **Environment Variables**: `VITE_API_URL` = `https://SEU-APP.onrender.com/api`
-4. **Deploy**.
-
-### 4. Liberar o CORS
-No Render, troque `CORS_ORIGIN` pela URL da Vercel (ex.: `https://financas-mais.vercel.app`, sem barra no final). O serviço reinicia sozinho.
 
 > **Plano gratuito do Render:** o servidor "dorme" depois de 15 minutos sem uso, e a primeira requisição pode levar cerca de 50 segundos. **Antes da apresentação, abra `/api/health` uns minutos antes** para acordá-lo.
 
